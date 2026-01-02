@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe - Multijugador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Pantalla de inicio -->
+        <div id="start-screen" class="screen active">
+            <div class="card">
+                <h1 class="title">🎮 Tic Tac Toe</h1>
+                <p class="subtitle">Juego Multijugador Online</p>
+                
+                <div class="form-group">
+                    <label for="player-name">Tu Nombre:</label>
+                    <input type="text" id="player-name" placeholder="Ingresa tu nombre" maxlength="20">
+                </div>
+                
+                <div class="button-group">
+                    <button id="create-room-btn" class="btn btn-primary">
+                        🏠 Crear Sala
+                    </button>
+                    <button id="join-room-btn" class="btn btn-secondary">
+                        🔗 Unirse a Sala
+                    </button>
+                </div>
+                
+                <div id="error-message" class="error-message"></div>
+            </div>
+        </div>
+
+        <!-- Pantalla de crear sala -->
+        <div id="create-room-screen" class="screen">
+            <div class="card">
+                <h2>Crear Nueva Sala</h2>
+                <div class="waiting-message">
+                    <div class="spinner"></div>
+                    <p>Creando sala...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de unirse a sala -->
+        <div id="join-room-screen" class="screen">
+            <div class="card">
+                <h2>Unirse a Sala</h2>
+                <div class="form-group">
+                    <label for="room-id-input">ID de Sala:</label>
+                    <input type="text" id="room-id-input" placeholder="Ingresa el ID de la sala" maxlength="6" style="text-transform: uppercase;">
+                </div>
+                <button id="join-room-confirm-btn" class="btn btn-primary">Unirse</button>
+                <button id="back-to-start-btn" class="btn btn-link">← Volver</button>
+                <div id="error-message-join" class="error-message"></div>
+            </div>
+        </div>
+
+        <!-- Pantalla de espera -->
+        <div id="waiting-screen" class="screen">
+            <div class="card">
+                <h2>Esperando Jugador</h2>
+                <div class="room-id-large">
+                    <p class="room-label">ID de Sala:</p>
+                    <p class="room-code" id="room-id-display">-</p>
+                    <p class="room-instruction">Comparte este código con tu amigo</p>
+                </div>
+                <div class="waiting-message">
+                    <div class="spinner"></div>
+                    <p id="waiting-text">Esperando a otro jugador...</p>
+                </div>
+                <div id="players-list"></div>
+                <button id="leave-room-btn" class="btn btn-link">Salir de la sala</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de juego -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="room-info-header">
+                    <span>Sala: <strong id="room-id-game"></strong></span>
+                </div>
+                <div class="players-header">
+                    <div class="player-info">
+                        <span class="player-name" id="player1-name">-</span>
+                        <span class="player-symbol">X</span>
+                    </div>
+                    <span class="vs">VS</span>
+                    <div class="player-info">
+                        <span class="player-name" id="player2-name">-</span>
+                        <span class="player-symbol">O</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-container">
+                <div class="turn-indicator">
+                    <p id="turn-message">Turno de: <span id="current-player-name"></span></p>
+                </div>
+
+                <div id="game-board" class="board">
+                    <!-- Las celdas se generan dinámicamente -->
+                </div>
+
+                <div class="game-controls">
+                    <button id="reset-game-btn" class="btn btn-secondary">🔄 Reiniciar Juego</button>
+                    <button id="leave-game-btn" class="btn btn-link">Salir</button>
+                </div>
+            </div>
+
+            <div id="game-over-modal" class="modal">
+                <div class="modal-content">
+                    <h2 id="game-over-title"></h2>
+                    <p id="game-over-message"></p>
+                    <button id="play-again-btn" class="btn btn-primary">Jugar de Nuevo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
+
